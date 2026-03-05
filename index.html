@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تتبع أهداف كل أسبوع</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    direction: rtl;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    margin-top: 20px;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+  th {
+    background-color: #4CAF50;
+    color: white;
+  }
+  input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+  tr.completed {
+    background-color: #d4edda;
+    color: #155724;
+    text-decoration: line-through;
+  }
+</style>
+</head>
+<body>
+
+<h1>تتبع أهداف كل أسبوع (الوزن المستهدف 61 kg)</h1>
+
+<table id="weeklyTable">
+  <thead>
+    <tr>
+      <th>الأسبوع</th>
+      <th>التاريخ</th>
+      <th>الوزن المتوقع (kg)</th>
+      <th>السعرات اليومية (kcal)</th>
+      <th>نسبة الدهون (%)</th>
+      <th>محيط الخصر المتوقع (cm)</th>
+      <th>تم الإنجاز؟</th>
+    </tr>
+  </thead>
+  <tbody>
+  </tbody>
+</table>
+
+<script>
+// جدول محسوب للوصول من 79.3 → 61 kg (24 أسبوع تقريباً)
+const weeks = [
+  {week:1,date:"8 مارس",weight:78.9,calories:1700,fat:27,waist:94},
+  {week:2,date:"15 مارس",weight:78.4,calories:1675,fat:26.7,waist:93.5},
+  {week:3,date:"22 مارس",weight:77.9,calories:1650,fat:26.4,waist:93},
+  {week:4,date:"29 مارس",weight:77.4,calories:1625,fat:26.1,waist:92.5},
+  {week:5,date:"5 أبريل",weight:76.9,calories:1600,fat:25.8,waist:92},
+  {week:6,date:"12 أبريل",weight:76.3,calories:1575,fat:25.5,waist:91.5},
+  {week:7,date:"19 أبريل",weight:75.7,calories:1550,fat:25.1,waist:91},
+  {week:8,date:"26 أبريل",weight:75.1,calories:1525,fat:24.8,waist:90.5},
+  {week:9,date:"3 مايو",weight:74.5,calories:1500,fat:24.4,waist:90},
+  {week:10,date:"10 مايو",weight:73.9,calories:1475,fat:24,waist:89.5},
+  {week:11,date:"17 مايو",weight:73.3,calories:1450,fat:23.6,waist:89},
+  {week:12,date:"24 مايو",weight:72.7,calories:1425,fat:23.2,waist:88.5},
+  {week:13,date:"31 مايو",weight:72.1,calories:1400,fat:22.8,waist:88},
+  {week:14,date:"7 يونيو",weight:71.5,calories:1375,fat:22.4,waist:87.5},
+  {week:15,date:"14 يونيو",weight:70.9,calories:1350,fat:22,waist:87},
+  {week:16,date:"21 يونيو",weight:70.3,calories:1325,fat:21.6,waist:86.5},
+  {week:17,date:"28 يونيو",weight:69.6,calories:1300,fat:21.1,waist:86},
+  {week:18,date:"5 يوليو",weight:68.9,calories:1275,fat:20.7,waist:85.5},
+  {week:19,date:"12 يوليو",weight:68.2,calories:1250,fat:20.2,waist:85},
+  {week:20,date:"19 يوليو",weight:67.5,calories:1250,fat:19.7,waist:84.5},
+  {week:21,date:"26 يوليو",weight:66.8,calories:1250,fat:19.3,waist:84},
+  {week:22,date:"2 أغسطس",weight:66.1,calories:1250,fat:18.8,waist:83.5},
+  {week:23,date:"9 أغسطس",weight:65.5,calories:1250,fat:18.3,waist:83},
+  {week:24,date:"16 أغسطس",weight:65.0,calories:1250,fat:18,waist:82.5},
+  {week:25,date:"23 أغسطس",weight:64.3,calories:1250,fat:17.5,waist:82},
+  {week:26,date:"30 أغسطس",weight:63.6,calories:1250,fat:17,waist:81.5},
+  {week:27,date:"6 سبتمبر",weight:62.5,calories:1250,fat:16.5,waist:81},
+  {week:28,date:"13 سبتمبر",weight:61.0,calories:1250,fat:16,waist:80.5}
+];
+
+const tbody = document.querySelector("#weeklyTable tbody");
+
+weeks.forEach(w => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td>${w.week}</td>
+    <td>${w.date}</td>
+    <td>${w.weight}</td>
+    <td>${w.calories}</td>
+    <td>${w.fat}</td>
+    <td>${w.waist}</td>
+    <td><input type="checkbox"></td>
+  `;
+  tbody.appendChild(tr);
+});
+
+// تغيير لون الصف عند تحديد الـ checkbox
+tbody.addEventListener("change", e => {
+  if (e.target.type === "checkbox") {
+    const row = e.target.closest("tr");
+    if (e.target.checked) row.classList.add("completed");
+    else row.classList.remove("completed");
+  }
+});
+</script>
+
+</body>
+</html>
